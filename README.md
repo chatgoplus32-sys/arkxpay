@@ -189,6 +189,16 @@ func main() {
 }
 ```
 
+## Examples
+
+Runnable examples live in [`examples/`](examples/README.md):
+
+- [`examples/qris-dynamic`](examples/qris-dynamic/main.go) — offline static → dynamic QRIS conversion, no login.
+- [`examples/shopee-basic`](examples/shopee-basic/main.go) — full Shopee flow: session restore, interactive OTP login, dynamic QRIS payment, paid/expired callbacks.
+- [`examples/gopay-basic`](examples/gopay-basic/main.go) — GoPay/GoBiz merchant flow (🚧 provider still in development, untested against the live API).
+
+---
+
 ## Restore previous session (no OTP)
 
 ### Shopee

@@ -16,3 +16,5 @@ myqr.png
 *.test
 *.out
 vendor/
+arkxpay-session.json
+arkxpay-gopay-session.json
