@@ -1,0 +1,13 @@
+feature,area,priority,original,clone,notes
+Login OTP merchant Shopee,auth,must,yes,yes,akun merchant sendiri
+Sesi persisten + deteksi expiry,auth,must,yes,yes,satu kode error auth
+QRIS statis ke dinamis (tag 54 + CRC16),qris,must,yes,yes,EMVCo parser
+Nominal unik per pembayaran,payment,must,yes,yes,allocator
+Pencocokan settlement dari feed,payment,must,yes,yes,polling matcher
+Callback lunas/kedaluwarsa/error,payment,must,yes,yes,webhook untuk ARKXPAY
+Expiry pembayaran,payment,must,yes,yes,
+Provider GoPay,provider,should,in-dev,yes,belum teruji live di aslinya
+CLI login OTP,tools,should,yes,yes,
+TUI test harness,tools,could,yes,no,cmd/tui tidak ada di repo sumber (hanya disebut di README)
+Dashboard merchant,web,could,no,no,nilai tambah ARKXPAY
+API key + multi-merchant,platform,could,no,no,bila jadi produk
