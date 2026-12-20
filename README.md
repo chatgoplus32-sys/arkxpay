@@ -12,7 +12,7 @@
 .
 ├── cmd/
 │   ├── login/           OTP login CLI
-│   └── tui/             terminal payment app (test harness)
+│   └── server/          backend HTTP (dashboard + API)
 ├── core/                domain types, errors, payment scope — zero deps
 ├── shopee/              Shopee provider (cookie-JWT auth)
 ├── gopay/               GoPay provider (Bearer-OAuth2) — 🚧 in dev
@@ -37,6 +37,7 @@
 | `payment/` | Unique‑amount allocator, settlement matcher, service orchestrator | `core`, `qris`, `utils` |
 | `qris/` | EMVCo/QRIS parser, static→dynamic injection, CRC16 | `core`, `utils` |
 | `utils/` | Logger, phone, ID, CRC16 helpers | none |
+| `server/` | Backend HTTP: auth, QRIS, transaksi API, webhook, saldo, detektor | stdlib + packages above |
 
 ---
 
@@ -387,6 +388,19 @@ cmd/         CLI test tools (login, terminal)
 ```
 
 ---
+
+## Backend server (dashboard + API)
+
+`cmd/server` menjalankan backend HTTP yang membuat dashboard merchant live:
+auth email+password, QRIS Saya, transaksi API (`POST /api/v1/transactions`),
+deteksi mutasi/listener, webhook HMAC-SHA256, API key, saldo kredit +
+langganan, dan penautan detektor Go Merchant/Shopee via OTP.
+
+```bash
+ARKXPAY_ADDR=:8080 ARKXPAY_DATA_DIR=./data go run ./cmd/server
+```
+
+Dokumentasi lengkap (env, endpoint, contoh curl, batasan): [server/README.md](server/README.md).
 
 ## License
 
