@@ -55,7 +55,6 @@ Env: `ARKXPAY_PHONE`, `ARKXPAY_SESSION_FILE`
 (default `arkxpay-gopay-session.json`), `ARKXPAY_AMOUNT`.
 
 > 🚧 **Provider GoPay masih dalam pengembangan dan belum teruji ke API live
-> GoBiz.** Facade `gopay.NewProvider` belum ada, jadi contoh ini merakit
-> client yang tersedia (`AuthClient`, `TokenManager`, `MerchantClient`,
-> `TransactionFeed`) secara manual. Anggap sebagai titik awal, bukan jalur
-> produksi.
+> GoBiz.** Contoh ini memakai facade `gopay.NewProvider` (login OTP, profil
+> merchant, QRIS outlet, payment service). Anggap sebagai titik awal, bukan
+> jalur produksi.

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/chatgoplus32-sys/arkxpay/core"
+	"github.com/chatgoplus32-sys/arkxpay/utils"
 )
 
 // ---- Auth ----
@@ -153,4 +154,6 @@ type ProviderConfig struct {
 	OnTokenRefreshed func(session SessionState) error
 	// Maximum unique-amount offset for dynamic QRIS amount encoding.
 	MaxUniqueOffset int
+	// Logger for provider and payment-service diagnostics. Defaults to no-op.
+	Logger utils.Logger
 }
